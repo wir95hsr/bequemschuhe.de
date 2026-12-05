@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --color-warmwhite: #FAF9F6;
+  --color-anthracite: #1C1917;
+  --color-pine: #15803D;
+  --color-pine-dark: #166534;
+  --color-pine-light: #DCFCE7;
+  --color-stone-border: #E7E5E4;
+  --color-stone-muted: #57534E;
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Georgia', 'Cambria', 'Times New Roman', serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF9F6;
+    color: #1C1917;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: #FAF9F6;
+    color: #1C1917;
+    line-height: 1.75;
+  }
+
+  h1, h2, h3, h4 {
+    color: #1C1917;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+}
+
+.article-prose {
+  font-size: 1.08rem;
+  line-height: 1.8;
+  color: #292524;
+}
+
+.article-prose h2 {
+  font-size: 1.55rem;
+  font-weight: 700;
+  margin-top: 2.25rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #E7E5E4;
+  color: #1C1917;
+}
+
+.article-prose h3 {
+  font-size: 1.22rem;
+  font-weight: 700;
+  margin-top: 1.65rem;
+  margin-bottom: 0.55rem;
+  color: #1C1917;
+}
+
+.article-prose p {
+  margin-bottom: 1.15rem;
+}
+
+.article-prose ul {
+  margin-top: 0.75rem;
+  margin-bottom: 1.4rem;
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.article-prose ul li {
+  position: relative;
+  padding-left: 1.85rem;
+  background-color: #FFFFFF;
+  border: 1px solid #E7E5E4;
+  border-radius: 0.65rem;
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+  padding-right: 1rem;
+}
+
+.article-prose ul li::before {
+  content: "✓";
+  position: absolute;
+  left: 0.75rem;
+  top: 0.65rem;
+  color: #15803D;
+  font-weight: 800;
+}

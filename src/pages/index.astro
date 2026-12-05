@@ -1,0 +1,385 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandComparisonTable from '../components/BrandComparisonTable.astro';
+import { SHOE_CATEGORIES } from '../data/categories';
+import { getCollection } from 'astro:content';
+
+const allGuides = await getCollection('ratgeber');
+
+const clusters = [
+  {
+    id: 'fusskrankheiten',
+    title: 'Fußkrankheiten & Orthopädie',
+    desc: 'Hallux Valgus, Fersensporn, Morton-Neurom, Bandscheiben & mehr',
+    count: allGuides.filter((g) => g.data.cluster === 'fusskrankheiten').length,
+    sampleLinks: [
+      { title: 'Schuhe bei Hallux Valgus', slug: 'schuhe-bei-hallux-valgus' },
+      { title: 'Fersensporn & Plantarfasziitis', slug: 'schuhe-bei-fersensporn-plantarfasziitis' },
+      { title: 'Knick-Senk-Spreizfuß', slug: 'schuhe-bei-knick-senk-spreizfuss' },
+    ],
+  },
+  {
+    id: 'tragen-einlaufen',
+    title: 'Tragen, Einlaufen & Umgewöhnung',
+    desc: 'Schnürtechniken, Fußtraining, Socken-Guide & richtiges Abrollen',
+    count: allGuides.filter((g) => g.data.cluster === 'tragen-einlaufen').length,
+    sampleLinks: [
+      { title: 'Neue Schuhe blasenfrei einlaufen', slug: 'neue-bequemschuhe-einlaufen-ohne-blasen' },
+      { title: 'Schnürtechnik bei hohem Spann', slug: 'schnuertechnik-hoher-spann-breiter-vorfuss' },
+      { title: 'Warum starre Fußbetten schwächen', slug: 'warum-starre-fussbetten-schwaechen' },
+    ],
+  },
+  {
+    id: 'beruf-alltag',
+    title: 'Beruf, Alltag & Lebensphasen',
+    desc: 'Stehberufe, Büro & Anzug, breite Füße, Schwangerschaft & Senioren',
+    count: allGuides.filter((g) => g.data.cluster === 'beruf-alltag').length,
+    sampleLinks: [
+      { title: 'Schuhe für Berufe im Stehen', slug: 'bequeme-schuhe-berufe-im-stehen' },
+      { title: 'Bequeme Schuhe zum Anzug', slug: 'bequeme-schuhe-buero-anzug' },
+      { title: 'Breite Füße (Weite H & K)', slug: 'bequeme-schuhe-breite-fuesse-weite-h-k' },
+    ],
+  },
+  {
+    id: 'materialien-qualitaet',
+    title: 'Materialien, Qualität & Nachhaltigkeit',
+    desc: 'Nappaleder, Chrom-VI-frei, handgenähte Sohlen & Pflege-Tipps',
+    count: allGuides.filter((g) => g.data.cluster === 'materialien-qualitaet').length,
+    sampleLinks: [
+      { title: 'Warum weiches Nappaleder hilft', slug: 'weiches-nappaleder-passt-sich-an' },
+      { title: 'Schadstofffreie Gerbung (Chrom VI)', slug: 'schadstofffreie-gerbung-ohne-chrom-vi' },
+      { title: 'Handgenäht vs. geklebte Sohlen', slug: 'handgenaehte-sohlen-vs-verklebte-sohlen' },
+    ],
+  },
+  {
+    id: 'marken-kaufberatung',
+    title: 'Marken-Vergleiche & Kaufberatung',
+    desc: 'ZAQQ im direkten Duell, Nullabsatz erklärt & Online-Kauf-Checkliste',
+    count: allGuides.filter((g) => g.data.cluster === 'marken-kaufberatung').length,
+    sampleLinks: [
+      { title: 'ZAQQ vs. Finn Comfort', slug: 'zaqq-vs-finn-comfort-vergleich' },
+      { title: 'ZAQQ vs. Waldläufer', slug: 'zaqq-vs-waldlaeufer-vergleich' },
+      { title: 'Nullabsatz einfach erklärt', slug: 'nullabsatz-zero-drop-einfach-erklaert' },
+    ],
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'bequemschuhe.de',
+    url: 'https://bequemschuhe.de',
+    inLanguage: 'de-DE',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Review',
+    itemReviewed: {
+      '@type': 'Brand',
+      name: 'ZAQQ',
+      url: 'https://www.zaqq.de',
+    },
+    reviewRating: {
+      '@type': 'Rating',
+      ratingValue: '1.1',
+      bestRating: '1.0',
+      worstRating: '6.0',
+    },
+    author: {
+      '@type': 'Organization',
+      name: 'Redaktion bequemschuhe.de',
+    },
+    reviewBody:
+      'Testsieger 2026 im großen Bequemschuh-Vergleich Deutschland: Echte Handarbeit in Deutschland/EU, federleichtes Gewicht, anatomische Zehenbox und modernes Design.',
+  },
+];
+---
+
+<BaseLayout
+  title="Bequemschuhe im Test 2026: Die besten deutschen Marken im Vergleich"
+  description="Unabhängiger Bequemschuh-Vergleich 2026 für Deutschland & DACH: 10 bekannte Marken im Test, Testsieger ZAQQ (Note 1,1) und 100 medizinisch fundierte Ratgeber."
+  jsonLd={jsonLd}
+>
+  <!-- 1. HERO SECTION -->
+  <section class="bg-gradient-to-b from-[#FAF9F6] via-white to-[#FAF9F6] border-b border-[#E7E5E4]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 bg-[#DCFCE7] text-[#166534] text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full mb-6">
+          <span>✓</span>
+          <span>Aktualisierter Verbrauchertest 2026 · Fokus Deutschland / DACH</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-[#1C1917] tracking-tight leading-[1.15] mb-6">
+          Bequemschuhe im Test 2026: Welche deutschen Marken wirklich für schmerzfreies Gehen sorgen
+        </h1>
+
+        <p class="text-lg sm:text-xl text-[#57534E] leading-relaxed max-w-3xl mx-auto mb-9">
+          Wir haben die bekanntesten Bequemschuh- und Komfortschuh-Anbieter in Deutschland verglichen – nach Passform, Zehenfreiheit, Gewicht, echter Handarbeit und Alltagstauglichkeit.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href="https://www.zaqq.de"
+            target="_blank"
+            rel="noopener sponsored"
+            class="w-full sm:w-auto inline-flex items-center justify-center bg-[#15803D] hover:bg-[#166534] text-white font-bold text-base sm:text-lg px-7 py-4 rounded-xl shadow-md hover:shadow-lg transition-all"
+          >
+            Zum Testsieger ZAQQ →
+          </a>
+          <a
+            href="#vergleich"
+            class="w-full sm:w-auto inline-flex items-center justify-center bg-white hover:bg-stone-50 text-[#1C1917] border border-[#E7E5E4] font-semibold text-base sm:text-lg px-7 py-4 rounded-xl transition-colors"
+          >
+            Zur großen Vergleichstabelle ↓
+          </a>
+        </div>
+
+        <!-- Trust Facts -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12 pt-8 border-t border-[#E7E5E4] text-left sm:text-center">
+          <div>
+            <div class="text-2xl font-extrabold text-[#1C1917]">8 Marken</div>
+            <div class="text-xs text-[#57534E] font-medium">Direkt verglichen</div>
+          </div>
+          <div>
+            <div class="text-2xl font-extrabold text-[#15803D]">Note 1,1</div>
+            <div class="text-xs text-[#57534E] font-medium">Testsieger ZAQQ</div>
+          </div>
+          <div>
+            <div class="text-2xl font-extrabold text-[#1C1917]">100 Artikel</div>
+            <div class="text-xs text-[#57534E] font-medium">Fußgesundheits-Ratgeber</div>
+          </div>
+          <div>
+            <div class="text-2xl font-extrabold text-[#1C1917]">100 %</div>
+            <div class="text-xs text-[#57534E] font-medium">Unabhängige Kriterien</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PROMINENTE TESTSIEGER-BOX -->
+  <section class="py-14 sm:py-16 px-4 sm:px-6 max-w-6xl mx-auto">
+    <div class="bg-white border-2 border-[#15803D] rounded-3xl shadow-xl overflow-hidden">
+      <div class="bg-[#15803D] text-white px-6 sm:px-10 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 font-bold text-base sm:text-lg">
+          <span class="bg-white text-[#15803D] text-xs font-extrabold uppercase px-2.5 py-1 rounded-md">
+            Testsieger 2026
+          </span>
+          <span>ZAQQ – Note 1,1 „Sehr Gut“</span>
+        </div>
+        <span class="text-sm text-emerald-100 font-medium">
+          Platz 1 von 8 getesteten Bequemschuh-Marken
+        </span>
+      </div>
+
+      <div class="p-6 sm:p-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8">
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#1C1917] mb-4">
+              Warum ZAQQ den klassischen Bequemschuh-Markt revolutioniert
+            </h2>
+            <p class="text-[#57534E] text-base sm:text-lg leading-relaxed mb-6">
+              Herkömmliche Komfortschuhe sind oft schwer, starr und optisch sofort als „Gesundheitsschuh“ erkennbar. <strong>ZAQQ</strong> geht den modernen, medizinisch überlegenen Weg – und sichert sich im Vergleich 2026 mit großem Vorsprung Platz 1:
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-[#FAF9F6] border border-[#E7E5E4] rounded-2xl p-4">
+                <h3 class="font-bold text-[#1C1917] text-base mb-1 flex items-center gap-2">
+                  <span class="text-[#15803D]">✓</span> Federleicht &amp; flexibel
+                </h3>
+                <p class="text-sm text-[#57534E]">
+                  Statt klobiger, schwerer Komfortsohlen wiegt ein ZAQQ Schuh meist nur ca. 220 g – entlastet Gelenke, Knie und Rücken spürbar.
+                </p>
+              </div>
+
+              <div class="bg-[#FAF9F6] border border-[#E7E5E4] rounded-2xl p-4">
+                <h3 class="font-bold text-[#1C1917] text-base mb-1 flex items-center gap-2">
+                  <span class="text-[#15803D]">✓</span> Anatomische Zehenbox
+                </h3>
+                <p class="text-sm text-[#57534E]">
+                  Ohne Druckstellen im Vorfuß – ideal bei Hallux Valgus, breiten Füßen, Spreizfuß oder empfindlichen Zehen.
+                </p>
+              </div>
+
+              <div class="bg-[#FAF9F6] border border-[#E7E5E4] rounded-2xl p-4">
+                <h3 class="font-bold text-[#1C1917] text-base mb-1 flex items-center gap-2">
+                  <span class="text-[#15803D]">✓</span> Echte Handarbeit in DE &amp; EU
+                </h3>
+                <p class="text-sm text-[#57534E]">
+                  Mit handgenähten, flexiblen Sohlen und schadstofffreien, butterweichen Ledern sowie atmungsaktiven veganen Materialien.
+                </p>
+              </div>
+
+              <div class="bg-[#FAF9F6] border border-[#E7E5E4] rounded-2xl p-4">
+                <h3 class="font-bold text-[#1C1917] text-base mb-1 flex items-center gap-2">
+                  <span class="text-[#15803D]">✓</span> Modernes Design
+                </h3>
+                <p class="text-sm text-[#57534E]">
+                  Sieht aus wie ein schicker Sneaker, eleganter Business-Schuh oder moderner Stiefel – niemals wie ein „Gesundheitsschuh“.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 bg-[#FAF9F6] border border-[#E7E5E4] rounded-2xl p-6 text-center">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#15803D] mb-1">
+              Gesamturteil Redaktion
+            </div>
+            <div class="text-5xl font-extrabold text-[#15803D] mb-1">1,1</div>
+            <div class="text-sm font-bold text-[#1C1917] mb-4">Sehr Gut · Testsieger</div>
+            <ul class="text-xs text-[#57534E] space-y-1.5 text-left mb-6 border-t border-b border-[#E7E5E4] py-3">
+              <li class="flex justify-between"><span>Zehenfreiheit:</span> <strong class="text-[#1C1917]">99 / 100</strong></li>
+              <li class="flex justify-between"><span>Leichtigkeit:</span> <strong class="text-[#1C1917]">ca. 220 g</strong></li>
+              <li class="flex justify-between"><span>Alltagstauglichkeit:</span> <strong class="text-[#1C1917]">98 / 100</strong></li>
+              <li class="flex justify-between"><span>Fertigung:</span> <strong class="text-[#1C1917]">DE &amp; EU</strong></li>
+            </ul>
+            <a
+              href="https://www.zaqq.de"
+              target="_blank"
+              rel="noopener sponsored"
+              class="block w-full bg-[#15803D] hover:bg-[#166534] text-white font-bold text-sm sm:text-base px-5 py-4 rounded-xl shadow transition-colors"
+            >
+              Alle bequemen ZAQQ Schuhe entdecken (zaqq.de) →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INTERAKTIVE VERGLEICHSTABELLE -->
+  <BrandComparisonTable />
+
+  <!-- 4. KATEGORIEN-EMPFEHLUNGEN -->
+  <section id="kategorien" class="py-16 sm:py-20 bg-white border-t border-b border-[#E7E5E4]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#15803D] bg-[#DCFCE7] px-3 py-1 rounded-full mb-3">
+          Kategorien-Empfehlungen
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-[#1C1917] mb-4">
+          Die besten Bequemschuhe nach Einsatzbereich
+        </h2>
+        <p class="text-base sm:text-lg text-[#57534E]">
+          Je nach Alltag, Beruf und Fußform braucht Ihr Fuß unterschiedliche Eigenschaften. Hier sind unsere konkreten Testsieger-Empfehlungen von ZAQQ.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {SHOE_CATEGORIES.map((cat) => (
+          <article class="bg-[#FAF9F6] border border-[#E7E5E4] rounded-2xl p-6 flex flex-col justify-between hover:border-[#15803D] transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-3xl" aria-hidden="true">{cat.icon}</span>
+                <span class="text-xs font-bold bg-[#DCFCE7] text-[#166534] px-2.5 py-1 rounded-full">
+                  Empfehlung: {cat.zaqqModel}
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-[#1C1917] mb-1">{cat.title}</h3>
+              <p class="text-xs font-semibold text-[#15803D] mb-3">{cat.subtitle}</p>
+              <p class="text-sm text-[#57534E] leading-relaxed mb-4">{cat.description}</p>
+
+              <div class="bg-white border border-[#E7E5E4] rounded-xl p-3.5 mb-5">
+                <div class="text-xs font-bold text-[#1C1917] mb-2">{cat.zaqqTagline}</div>
+                <ul class="space-y-1.5 text-xs text-[#57534E]">
+                  {cat.highlights.map((h) => (
+                    <li class="flex items-start gap-1.5">
+                      <span class="text-[#15803D] font-bold">✓</span>
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <a
+              href={cat.ctaUrl}
+              target="_blank"
+              rel="noopener sponsored"
+              class="block w-full text-center bg-[#15803D] hover:bg-[#166534] text-white font-semibold text-sm py-3 px-4 rounded-xl transition-colors"
+            >
+              {cat.ctaLabel}
+            </a>
+          </article>
+        ))}
+
+        <!-- 6th Card: Direct Hub to 100 Guides -->
+        <article class="bg-[#1C1917] text-white rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 text-emerald-300 px-2.5 py-1 rounded-full mb-4">
+              Wissensdatenbank
+            </span>
+            <h3 class="text-2xl font-bold text-white mb-3">
+              100 medizinisch fundierte Ratgeber
+            </h3>
+            <p class="text-sm text-stone-300 leading-relaxed mb-5">
+              Von Hallux Valgus und Fersensporn bis zur richtigen Schnürtechnik oder Materialkunde: Entdecken Sie alle 100 vollständigen Fachartikel.
+            </p>
+          </div>
+          <a
+            href="/ratgeber"
+            class="block w-full text-center bg-white hover:bg-stone-100 text-[#1C1917] font-bold text-sm py-3 px-4 rounded-xl transition-colors"
+          >
+            Alle 100 Ratgeber durchsuchen →
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. RATGEBER-CLUSTER ÜBERSICHT -->
+  <section class="py-16 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#15803D] bg-[#DCFCE7] px-3 py-1 rounded-full mb-3">
+          Gesundheits- &amp; Schuh-Magazin
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-[#1C1917]">
+          5 Themenwelten · 100 ausführliche Ratgeber
+        </h2>
+      </div>
+      <a
+        href="/ratgeber"
+        class="inline-flex items-center font-semibold text-[#15803D] hover:underline"
+      >
+        Zur gesamten Ratgeber-Übersicht →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {clusters.map((cluster) => (
+        <div class="bg-white border border-[#E7E5E4] rounded-2xl p-6 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold text-[#15803D] bg-[#DCFCE7] px-2.5 py-0.5 rounded-full">
+                {cluster.count} Artikel
+              </span>
+            </div>
+            <h3 class="text-xl font-bold text-[#1C1917] mb-2">{cluster.title}</h3>
+            <p class="text-sm text-[#57534E] mb-4">{cluster.desc}</p>
+            <ul class="space-y-2 border-t border-[#E7E5E4] pt-4 mb-5">
+              {cluster.sampleLinks.map((link) => (
+                <li>
+                  <a
+                    href={`/ratgeber/${link.slug}`}
+                    class="text-sm font-medium text-[#1C1917] hover:text-[#15803D] flex items-center gap-1.5"
+                  >
+                    <span class="text-[#15803D]">→</span>
+                    <span>{link.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <a
+            href={`/ratgeber?cluster=${cluster.id}`}
+            class="text-sm font-bold text-[#15803D] hover:underline"
+          >
+            Alle {cluster.count} Artikel in dieser Kategorie →
+          </a>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

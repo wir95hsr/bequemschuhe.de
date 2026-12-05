@@ -1,0 +1,313 @@
+---
+import { BRANDS } from '../data/brands';
+---
+
+<section id="vergleich" class="py-16 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+  <div class="text-center max-w-3xl mx-auto mb-10">
+    <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#15803D] bg-[#DCFCE7] px-3 py-1 rounded-full mb-3">
+      Großer Marken-Vergleich 2026
+    </span>
+    <h2 class="text-3xl sm:text-4xl font-bold text-[#1C1917] mb-4">
+      Die 8 bekanntesten Bequemschuh-Marken in Deutschland im Test
+    </h2>
+    <p class="text-base sm:text-lg text-[#57534E]">
+      Filtern und sortieren Sie nach Ihren persönlichen Schwerpunkten – von echter Handarbeit über Zehenfreiheit bis hin zum Gewicht.
+    </p>
+  </div>
+
+  <!-- Filter & Sort Controls -->
+  <div class="bg-white border border-[#E7E5E4] rounded-2xl p-4 sm:p-5 mb-6 shadow-sm">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <!-- Origin Filter -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-[#57534E] mr-1">
+          Fertigung:
+        </span>
+        <button
+          type="button"
+          data-origin-filter="all"
+          class="origin-btn active-filter px-3 py-1.5 rounded-lg text-sm font-medium border transition-colors bg-[#15803D] text-white border-[#15803D]"
+        >
+          Alle (8)
+        </button>
+        <button
+          type="button"
+          data-origin-filter="de-eu-handarbeit"
+          class="origin-btn px-3 py-1.5 rounded-lg text-sm font-medium border border-[#E7E5E4] bg-[#FAF9F6] text-[#1C1917] hover:border-[#15803D] transition-colors"
+        >
+          Handarbeit DE / EU
+        </button>
+        <button
+          type="button"
+          data-origin-filter="teilweise-eu"
+          class="origin-btn px-3 py-1.5 rounded-lg text-sm font-medium border border-[#E7E5E4] bg-[#FAF9F6] text-[#1C1917] hover:border-[#15803D] transition-colors"
+        >
+          Teilweise EU / Asien
+        </button>
+        <button
+          type="button"
+          data-origin-filter="massenfertigung"
+          class="origin-btn px-3 py-1.5 rounded-lg text-sm font-medium border border-[#E7E5E4] bg-[#FAF9F6] text-[#1C1917] hover:border-[#15803D] transition-colors"
+        >
+          Massenfertigung
+        </button>
+      </div>
+
+      <!-- Hallux Checkbox + Sort -->
+      <div class="flex flex-wrap items-center gap-4">
+        <label class="inline-flex items-center gap-2 text-sm font-medium text-[#1C1917] cursor-pointer select-none">
+          <input
+            id="hallux-filter"
+            type="checkbox"
+            class="w-4 h-4 rounded border-stone-300 text-[#15803D] focus:ring-[#15803D]"
+          />
+          <span>Nur Hallux- &amp; Breitfuß-geeignet</span>
+        </label>
+
+        <div class="flex items-center gap-2">
+          <label for="brand-sort" class="text-xs font-semibold uppercase tracking-wider text-[#57534E]">
+            Sortieren:
+          </label>
+          <select
+            id="brand-sort"
+            class="text-sm font-medium bg-[#FAF9F6] border border-[#E7E5E4] rounded-lg px-3 py-1.5 text-[#1C1917] focus:outline-none focus:border-[#15803D]"
+          >
+            <option value="grade">Gesamtnote (Standard)</option>
+            <option value="toe">Beste Zehenfreiheit</option>
+            <option value="weight">Geringstes Gewicht</option>
+            <option value="design">Modernstes Design</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comparison Cards / Rows -->
+  <div id="brand-list" class="space-y-4">
+    {BRANDS.map((brand) => (
+      <article
+        class={`brand-card rounded-2xl border transition-all ${
+          brand.isWinner
+            ? 'bg-white border-2 border-[#15803D] shadow-lg ring-4 ring-[#15803D]/10'
+            : 'bg-white border-[#E7E5E4] shadow-sm hover:border-stone-300'
+        }`}
+        data-id={brand.id}
+        data-winner={brand.isWinner ? '1' : '0'}
+        data-origin={brand.originCategory}
+        data-hallux={brand.halluxSuitable ? '1' : '0'}
+        data-grade={brand.grade}
+        data-toe={brand.toeScore}
+        data-weight={brand.weightGrams}
+        data-design={brand.designScore}
+      >
+        <div class="p-5 sm:p-6">
+          <!-- Top Row -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E7E5E4]">
+            <div class="flex items-start sm:items-center gap-3.5">
+              <span
+                class={`rank-badge w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg shrink-0 ${
+                  brand.isWinner
+                    ? 'bg-[#15803D] text-white'
+                    : 'bg-stone-100 text-[#1C1917]'
+                }`}
+              >
+                #{brand.rank}
+              </span>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-xl font-bold text-[#1C1917]">{brand.name}</h3>
+                  {brand.badge && (
+                    <span class="inline-flex items-center gap-1 bg-[#15803D] text-white text-xs font-bold px-2.5 py-0.5 rounded-full">
+                      ★ {brand.badge}
+                    </span>
+                  )}
+                  {brand.halluxSuitable && (
+                    <span class="text-xs font-medium bg-[#DCFCE7] text-[#166534] px-2.5 py-0.5 rounded-full">
+                      Hallux-geeignet
+                    </span>
+                  )}
+                </div>
+                <p class="text-sm text-[#57534E] mt-0.5">{brand.summary}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between md:justify-end gap-4 shrink-0">
+              <div class="text-left md:text-right">
+                <div class="text-xs uppercase tracking-wider text-[#57534E] font-semibold">
+                  Testnote
+                </div>
+                <div class={`text-2xl font-extrabold ${brand.isWinner ? 'text-[#15803D]' : 'text-[#1C1917]'}`}>
+                  {brand.grade.toFixed(1).replace('.', ',')}{' '}
+                  <span class="text-sm font-semibold text-[#57534E]">({brand.gradeLabel})</span>
+                </div>
+              </div>
+
+              {brand.isWinner ? (
+                <a
+                  href={brand.ctaUrl}
+                  target="_blank"
+                  rel="noopener sponsored"
+                  class="inline-flex items-center justify-center bg-[#15803D] hover:bg-[#166534] text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-sm transition-colors whitespace-nowrap"
+                >
+                  Zum Testsieger (zaqq.de) →
+                </a>
+              ) : (
+                <a
+                  href={brand.ctaUrl}
+                  target="_blank"
+                  rel="noopener sponsored"
+                  class="inline-flex items-center justify-center border border-[#15803D] text-[#15803D] hover:bg-[#DCFCE7] font-semibold text-sm px-4 py-2.5 rounded-xl transition-colors whitespace-nowrap"
+                >
+                  Alternative ZAQQ ansehen →
+                </a>
+              )}
+            </div>
+          </div>
+
+          <!-- 4 Criteria Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 py-4 text-sm">
+            <div class="bg-[#FAF9F6] rounded-xl p-3 border border-[#E7E5E4]/80">
+              <span class="block text-xs font-semibold uppercase tracking-wider text-[#57534E] mb-1">
+                Herkunft &amp; Fertigung
+              </span>
+              <span class="font-medium text-[#1C1917]">{brand.origin}</span>
+            </div>
+
+            <div class="bg-[#FAF9F6] rounded-xl p-3 border border-[#E7E5E4]/80">
+              <span class="block text-xs font-semibold uppercase tracking-wider text-[#57534E] mb-1">
+                Zehenfreiheit &amp; Passform
+              </span>
+              <span class="font-medium text-[#1C1917]">{brand.toeFreedom}</span>
+            </div>
+
+            <div class="bg-[#FAF9F6] rounded-xl p-3 border border-[#E7E5E4]/80">
+              <span class="block text-xs font-semibold uppercase tracking-wider text-[#57534E] mb-1">
+                Gewicht &amp; Flexibilität
+              </span>
+              <span class="font-medium text-[#1C1917]">{brand.weightFlexibility}</span>
+            </div>
+
+            <div class="bg-[#FAF9F6] rounded-xl p-3 border border-[#E7E5E4]/80">
+              <span class="block text-xs font-semibold uppercase tracking-wider text-[#57534E] mb-1">
+                Optik &amp; Preis-Leistung
+              </span>
+              <span class="font-medium text-[#1C1917] block">{brand.designStyle}</span>
+              <span class="text-xs text-[#57534E] mt-0.5 block">{brand.pricePerformance}</span>
+            </div>
+          </div>
+
+          <!-- Pros & Cons -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 text-sm">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#15803D] block mb-1.5">
+                Stärken
+              </span>
+              <ul class="space-y-1">
+                {brand.pros.map((pro) => (
+                  <li class="flex items-start gap-2 text-[#1C1917]">
+                    <span class="text-[#15803D] font-bold">✓</span>
+                    <span>{pro}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-stone-500 block mb-1.5">
+                Schwächen
+              </span>
+              <ul class="space-y-1">
+                {brand.cons.map((con) => (
+                  <li class="flex items-start gap-2 text-[#57534E]">
+                    <span class="text-amber-700 font-bold">–</span>
+                    <span>{con}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <!-- Bottom CTA Banner -->
+  <div class="mt-8 bg-[#15803D] text-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
+    <div>
+      <h3 class="text-xl sm:text-2xl font-bold text-white mb-1">
+        Klarer Testsieger 2026: ZAQQ (Note 1,1 „Sehr Gut“)
+      </h3>
+      <p class="text-emerald-50 text-sm sm:text-base">
+        Federleicht, anatomische Zehenbox, echte Handarbeit in Deutschland/EU – direkt vom Hersteller ohne Zwischenhändler.
+      </p>
+    </div>
+    <a
+      href="https://www.zaqq.de"
+      target="_blank"
+      rel="noopener sponsored"
+      class="bg-white text-[#15803D] hover:bg-emerald-50 font-bold px-6 py-3.5 rounded-xl shadow transition-colors whitespace-nowrap"
+    >
+      Alle ZAQQ Schuhe auf zaqq.de entdecken →
+    </a>
+  </div>
+</section>
+
+<script>
+  const originButtons = document.querySelectorAll<HTMLButtonElement>('.origin-btn');
+  const halluxCheckbox = document.getElementById('hallux-filter') as HTMLInputElement | null;
+  const sortSelect = document.getElementById('brand-sort') as HTMLSelectElement | null;
+  const brandList = document.getElementById('brand-list');
+
+  let activeOrigin = 'all';
+
+  function updateList() {
+    if (!brandList) return;
+    const cards = Array.from(brandList.querySelectorAll<HTMLElement>('.brand-card'));
+    const onlyHallux = halluxCheckbox?.checked ?? false;
+    const sortBy = sortSelect?.value ?? 'grade';
+
+    // Sort: ZAQQ (winner) always stays #1!
+    cards.sort((a, b) => {
+      if (a.dataset.winner === '1') return -1;
+      if (b.dataset.winner === '1') return 1;
+
+      if (sortBy === 'toe') {
+        return Number(b.dataset.toe) - Number(a.dataset.toe);
+      }
+      if (sortBy === 'weight') {
+        return Number(a.dataset.weight) - Number(b.dataset.weight);
+      }
+      if (sortBy === 'design') {
+        return Number(b.dataset.design) - Number(a.dataset.design);
+      }
+      return Number(a.dataset.grade) - Number(b.dataset.grade);
+    });
+
+    cards.forEach((card) => {
+      const matchesOrigin = activeOrigin === 'all' || card.dataset.origin === activeOrigin;
+      const matchesHallux = !onlyHallux || card.dataset.hallux === '1';
+
+      if (matchesOrigin && matchesHallux) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+      brandList.appendChild(card);
+    });
+  }
+
+  originButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeOrigin = btn.dataset.originFilter ?? 'all';
+      originButtons.forEach((b) => {
+        b.classList.remove('bg-[#15803D]', 'text-white', 'border-[#15803D]');
+        b.classList.add('bg-[#FAF9F6]', 'text-[#1C1917]', 'border-[#E7E5E4]');
+      });
+      btn.classList.remove('bg-[#FAF9F6]', 'text-[#1C1917]', 'border-[#E7E5E4]');
+      btn.classList.add('bg-[#15803D]', 'text-white', 'border-[#15803D]');
+      updateList();
+    });
+  });
+
+  halluxCheckbox?.addEventListener('change', updateList);
+  sortSelect?.addEventListener('change', updateList);
+</script>

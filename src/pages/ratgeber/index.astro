@@ -1,0 +1,290 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const guides = await getCollection('ratgeber');
+
+const sortedGuides = [...guides].sort((a, b) =>
+  a.data.title.localeCompare(b.data.title, 'de')
+);
+
+const clusters = [
+  { id: 'all', label: 'Alle Themen', count: sortedGuides.length },
+  {
+    id: 'fusskrankheiten',
+    label: 'Fußkrankheiten & Orthopädie',
+    count: sortedGuides.filter((g) => g.data.cluster === 'fusskrankheiten').length,
+  },
+  {
+    id: 'tragen-einlaufen',
+    label: 'Tragen & Einlaufen',
+    count: sortedGuides.filter((g) => g.data.cluster === 'tragen-einlaufen').length,
+  },
+  {
+    id: 'beruf-alltag',
+    label: 'Beruf & Alltag',
+    count: sortedGuides.filter((g) => g.data.cluster === 'beruf-alltag').length,
+  },
+  {
+    id: 'materialien-qualitaet',
+    label: 'Materialien & Qualität',
+    count: sortedGuides.filter((g) => g.data.cluster === 'materialien-qualitaet').length,
+  },
+  {
+    id: 'marken-kaufberatung',
+    label: 'Marken & Kaufberatung',
+    count: sortedGuides.filter((g) => g.data.cluster === 'marken-kaufberatung').length,
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: '100 Ratgeber rund um Bequemschuhe & Fußgesundheit',
+  description:
+    'Alle 100 Fachartikel zu Fußkrankheiten, Passform, Materialien, Einlaufen und Marken-Vergleichen.',
+  url: 'https://bequemschuhe.de/ratgeber',
+};
+---
+
+<BaseLayout
+  title="100 Ratgeber für Bequemschuhe & Fußgesundheit | bequemschuhe.de"
+  description="Durchsuchen Sie unsere 100 medizinisch und praktisch fundierten Ratgeber zu Hallux Valgus, Fersensporn, Materialien, Schnürtechnik und Marken-Vergleichen."
+  jsonLd={jsonLd}
+>
+  <section class="bg-white border-b border-[#E7E5E4] py-12 sm:py-16 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <nav aria-label="Breadcrumb" class="text-xs text-[#57534E] mb-4 flex items-center gap-2">
+        <a href="/" class="hover:text-[#15803D]">Startseite</a>
+        <span>/</span>
+        <span class="font-semibold text-[#1C1917]">100 Ratgeber-Tipps</span>
+      </nav>
+
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-[#1C1917] mb-3">
+        Gesundheits- &amp; Schuh-Ratgeber (100 Artikel)
+      </h1>
+      <p class="text-base sm:text-lg text-[#57534E] max-w-3xl mb-8">
+        Fundiertes Wissen für schmerzfreies Gehen: Wählen Sie eine Kategorie oder suchen Sie direkt nach Beschwerden, Berufen, Materialien oder Marken.
+      </p>
+
+      <!-- Search + Category Filters -->
+      <div class="space-y-4">
+        <div class="relative max-w-xl">
+          <input
+            id="guide-search"
+            type="search"
+            placeholder="Suchen (z. B. Hallux, Fersensporn, Leder, Finn Comfort, Breite H)..."
+            class="w-full bg-[#FAF9F6] border border-[#E7E5E4] rounded-xl pl-11 pr-4 py-3.5 text-sm sm:text-base text-[#1C1917] focus:outline-none focus:border-[#15803D] focus:ring-2 focus:ring-[#15803D]/20"
+          />
+          <svg
+            class="w-5 h-5 text-[#57534E] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M16.5 10.5a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="cluster-tabs">
+          {clusters.map((c) => (
+            <button
+              type="button"
+              data-cluster={c.id}
+              class={`cluster-btn px-3.5 py-2 rounded-xl text-sm font-medium border transition-colors ${
+                c.id === 'all'
+                  ? 'bg-[#15803D] text-white border-[#15803D]'
+                  : 'bg-[#FAF9F6] text-[#1C1917] border-[#E7E5E4] hover:border-[#15803D]'
+              }`}
+            >
+              {c.label} <span class="opacity-80 text-xs">({c.count})</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+    <div class="flex items-center justify-between mb-6 text-sm text-[#57534E]">
+      <span id="results-count">Zeige {sortedGuides.length} von {sortedGuides.length} Ratgebern</span>
+      <a href="https://www.zaqq.de" target="_blank" rel="noopener sponsored" class="font-semibold text-[#15803D] hover:underline">
+        Direkt zum Testsieger ZAQQ →
+      </a>
+    </div>
+
+    <div id="guides-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {sortedGuides.map((guide) => (
+        <article
+          class="guide-card bg-white border border-[#E7E5E4] rounded-2xl p-6 flex flex-col justify-between hover:border-[#15803D] transition-colors shadow-sm"
+          data-cluster={guide.data.cluster}
+          data-search={`${guide.data.title} ${guide.data.metaDescription} ${guide.data.clusterLabel} ${guide.data.zaqqModel}`.toLowerCase()}
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-bold uppercase tracking-wider bg-[#DCFCE7] text-[#166534] px-2.5 py-1 rounded-full">
+                {guide.data.clusterLabel}
+              </span>
+              <span class="text-xs text-[#57534E]">{guide.data.readingTime}</span>
+            </div>
+            <h2 class="text-lg font-bold text-[#1C1917] mb-2 leading-snug">
+              <a href={`/ratgeber/${guide.id}`} class="hover:text-[#15803D] transition-colors">
+                {guide.data.title}
+              </a>
+            </h2>
+            <p class="text-sm text-[#57534E] line-clamp-3 mb-4">
+              {guide.data.metaDescription}
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-[#E7E5E4] flex items-center justify-between text-sm">
+            <a
+              href={`/ratgeber/${guide.id}`}
+              class="font-bold text-[#15803D] hover:underline"
+            >
+              Ratgeber lesen →
+            </a>
+            <span class="text-xs text-[#57534E] truncate max-w-[140px]">
+              Tipp: {guide.data.zaqqModel}
+            </span>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-16 bg-white border border-[#E7E5E4] rounded-2xl">
+      <p class="text-lg font-bold text-[#1C1917] mb-2">Keine passenden Ratgeber gefunden</p>
+      <p class="text-sm text-[#57534E] mb-4">Versuchen Sie es mit einem anderen Suchbegriff oder setzen Sie die Filter zurück.</p>
+      <button
+        id="reset-filters-btn"
+        type="button"
+        class="bg-[#15803D] text-white font-semibold px-5 py-2.5 rounded-xl text-sm"
+      >
+        Alle 100 Ratgeber anzeigen
+      </button>
+    </div>
+
+    <!-- Pagination -->
+    <div id="pagination" class="mt-10 flex flex-wrap items-center justify-center gap-2"></div>
+  </section>
+</BaseLayout>
+
+<script>
+  const ITEMS_PER_PAGE = 18;
+  const searchInput = document.getElementById('guide-search') as HTMLInputElement | null;
+  const clusterButtons = document.querySelectorAll<HTMLButtonElement>('.cluster-btn');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.guide-card'));
+  const resultsCount = document.getElementById('results-count');
+  const emptyState = document.getElementById('empty-state');
+  const pagination = document.getElementById('pagination');
+  const resetBtn = document.getElementById('reset-filters-btn');
+
+  let activeCluster = 'all';
+  let currentPage = 1;
+
+  // Read initial ?cluster= from URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const initialCluster = urlParams.get('cluster');
+  if (initialCluster) {
+    activeCluster = initialCluster;
+    setActiveClusterBtn(activeCluster);
+  }
+
+  function setActiveClusterBtn(clusterId: string) {
+    clusterButtons.forEach((btn) => {
+      if (btn.dataset.cluster === clusterId) {
+        btn.classList.remove('bg-[#FAF9F6]', 'text-[#1C1917]', 'border-[#E7E5E4]');
+        btn.classList.add('bg-[#15803D]', 'text-white', 'border-[#15803D]');
+      } else {
+        btn.classList.remove('bg-[#15803D]', 'text-white', 'border-[#15803D]');
+        btn.classList.add('bg-[#FAF9F6]', 'text-[#1C1917]', 'border-[#E7E5E4]');
+      }
+    });
+  }
+
+  function render() {
+    const query = (searchInput?.value ?? '').trim().toLowerCase();
+
+    const filtered = cards.filter((card) => {
+      const matchesCluster = activeCluster === 'all' || card.dataset.cluster === activeCluster;
+      const matchesQuery = !query || (card.dataset.search ?? '').includes(query);
+      return matchesCluster && matchesQuery;
+    });
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+    if (currentPage > totalPages) currentPage = 1;
+
+    const start = (currentPage - 1) * ITEMS_PER_PAGE;
+    const end = start + ITEMS_PER_PAGE;
+    const visibleSet = new Set(filtered.slice(start, end));
+
+    cards.forEach((card) => {
+      if (visibleSet.has(card)) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+
+    if (resultsCount) {
+      resultsCount.textContent =
+        filtered.length === 0
+          ? '0 Treffer'
+          : `Zeige ${start + 1}–${Math.min(end, filtered.length)} von ${filtered.length} Ratgebern`;
+    }
+
+    if (emptyState) {
+      emptyState.classList.toggle('hidden', filtered.length > 0);
+    }
+
+    renderPagination(totalPages);
+  }
+
+  function renderPagination(totalPages: number) {
+    if (!pagination) return;
+    pagination.innerHTML = '';
+    if (totalPages <= 1) return;
+
+    for (let i = 1; i <= totalPages; i++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = String(i);
+      btn.className =
+        i === currentPage
+          ? 'px-3.5 py-2 rounded-lg text-sm font-bold bg-[#15803D] text-white'
+          : 'px-3.5 py-2 rounded-lg text-sm font-medium bg-white border border-[#E7E5E4] text-[#1C1917] hover:border-[#15803D]';
+      btn.addEventListener('click', () => {
+        currentPage = i;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      pagination.appendChild(btn);
+    }
+  }
+
+  clusterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCluster = btn.dataset.cluster ?? 'all';
+      currentPage = 1;
+      setActiveClusterBtn(activeCluster);
+      render();
+    });
+  });
+
+  searchInput?.addEventListener('input', () => {
+    currentPage = 1;
+    render();
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    activeCluster = 'all';
+    if (searchInput) searchInput.value = '';
+    currentPage = 1;
+    setActiveClusterBtn('all');
+    render();
+  });
+
+  render();
+</script>
